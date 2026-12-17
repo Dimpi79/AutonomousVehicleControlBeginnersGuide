@@ -50,6 +50,14 @@ def test_repulsive_potential_increases_closer_to_obstacle():
     assert u_close > u_far
 
 
+def test_repulsive_potential_matches_known_values():
+    pf = PotentialFieldMap(rho=4.0, eta=8.0)
+    obstacles = [(0.0, 0.0)]
+
+    assert pf.calculate_repulsive_potential(1.0, 0.0, obstacles) == pytest.approx(2.25)
+    assert pf.calculate_repulsive_potential(2.0, 0.0, obstacles) == pytest.approx(0.25)
+
+
 def test_repulsive_potential_additive_with_multiple_obstacles():
     rho = 4.0
     pf = PotentialFieldMap(rho=rho, eta=10.0)
